@@ -1,0 +1,31 @@
+Base: b501fb490061900928ec1927ba47595c32322926
+Wave 1 module paths retained (including the aggregate): 615
+Wave 2 new module paths: 540
+Modules reached transitively from Erdos195.lean: 1155
+Unreachable local library modules: 0
+CheckAxioms.lean imports Erdos195; the full module audit uses Lean.collectAxioms.
+Distinct #print axioms commands: 1123 (preserved: 319 ; added: 804 )
+Source scan: no sorry, sorryAx, admit, native_decide, axiom or unsafe tokens.
+Wave 1 component files extended/refactored: 10
+  Erdos195/BeaconBridge.lean
+  Erdos195/BeaconHarvest.lean
+  Erdos195/BeaconLine.lean
+  Erdos195/BeaconMirror.lean
+  Erdos195/BeaconOpposed.lean
+  Erdos195/BeaconOut.lean
+  Erdos195/BeaconPhase.lean
+  Erdos195/ChordHop.lean
+  Erdos195/OutwardRow.lean
+  Erdos195/TideReach.lean
+Baseline public header spellings compared across these ten files: 45 (textual check, ignoring whitespace).
+Missing or changed headers under that check: 0.
+Exact Wave 1 axiom readbacks retained: 319/319.
+Distinct headline readbacks in source order: 1123.
+  1063: [propext, Classical.choice, Quot.sound]
+  49: [propext, Quot.sound]
+  9: [propext]
+  2: none
+
+Lean sources and dependency pins, from lean/erdos-195:
+$ LC_ALL=C; export LC_ALL; sha256sum lean-toolchain lakefile.toml lake-manifest.json Erdos195.lean CheckAxioms.lean Erdos195/*.lean | sha256sum
+95fde52060ce457281a960b54b9a6080c886afbf2b0f9b2f2d23567f1d4d79d5  -

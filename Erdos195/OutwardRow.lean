@@ -28,6 +28,23 @@ def mass (p : Ranking) (T a w : ℕ) : ℕ :=
 
 variable {p : Ranking} {X W M a b m : ℕ}
 
+/-- A broad comparison band allows a one-sided dyadic shift. -/
+theorem slide {R : RelationZ} (hb : Broad R (↑(2*M))) (hm : M = 2^m)
+    {i j : ℤ} (hi : 0 ≤ i) (hi' : i < M) (hj : 0 ≤ j) (hj' : j < M)
+    (hr : R i j) : R i (j+M) := by
+  obtain ⟨S,hs,eq⟩ := interpolate (2*M) hb
+  have w : Corridor S 0 M :=
+    ⟨hs.toLine,by omega,fun _ _ => ⟨hs.toLine,fun x d _ hd _ =>
+      hs.falling x d hd,fun x d _ hd _ => hs.rising x d hd⟩⟩
+  have h₀ : S i j := (eq _ _ (by omega) (by omega) (by omega) (by omega)).mp
+    hr
+  have he' : (M:ℤ) = 2^m := by exact_mod_cast hm
+  have h₁ := w.advance (a := 0) le_rfl (by decide : (0:ℤ) < 1)
+    (n := m) (by omega) (i := i) (j := j) (by omega) (by omega) (by omega) (by omega)
+    (by simpa using h₀)
+  simp only [one_mul,zero_add,← he'] at h₁
+  exact (eq i (↑j+M) (by omega) (by omega) (by omega) (by omega)).mpr h₁
+
 /-- A local shift of the earlier (in real time) endpoint. -/
 private theorem swap (hp : Function.Injective p) (h : Against p) (g : Gap p X W)
     (hw : W ≤ X) (hm : M = 2^m) (hc : 524288*M ≤ W)
@@ -49,18 +66,8 @@ private theorem swap (hp : Function.Injective p) (h : Against p) (g : Gap p X W)
       unfold R at *
       simp only [← add_assoc] at h₁ h₂ h₃
       exact h (↑a+x) t (by omega) ht h₃ h₂ h₁
-  obtain ⟨S,hs,eq⟩ := interpolate (2*M) hb
-  have w : Corridor S 0 M :=
-    ⟨hs.toLine,by omega,fun _ _ => ⟨hs.toLine,fun x d _ hd _ =>
-      hs.falling x d hd,fun x d _ hd _ => hs.rising x d hd⟩⟩
-  have h₀ : S i j := (eq _ _ (by omega) (by omega) (by omega) (by omega)).mp
-    (by simpa only [R,Nat.cast_add] using hr)
-  have he' : (M:ℤ) = 2^m := by exact_mod_cast hm
-  have h₁ := w.advance (a := 0) le_rfl (by decide : (0:ℤ) < 1)
-    (n := m) (by omega) (i := i) (j := j) (by omega) (by omega) (by omega) (by omega)
-    (by simpa using h₀)
-  simp only [one_mul,zero_add,← he'] at h₁
-  have h₂ := (eq i (↑j+M) (by omega) (by omega) (by omega) (by omega)).mpr h₁
+  have h₂ := slide hb hm (i := i) (j := j) (by omega) (by omega) (by omega)
+    (by omega) (by simpa only [R,Nat.cast_add] using hr)
   unfold R at h₂
   rw [show (↑a:ℤ)+(↑j+M) = ↑(a+M+j) by omega,← Nat.cast_add] at h₂
   exact h₂

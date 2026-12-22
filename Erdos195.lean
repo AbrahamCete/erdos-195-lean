@@ -51,6 +51,32 @@ import Erdos195.StackShell
 import Erdos195.StretchPacking
 import Erdos195.StretchUpper
 import Erdos195.StripPacking
+import Erdos195.SurgeLock
+import Erdos195.FlareRays
+import Erdos195.BranchPair
+import Erdos195.SpanPair
+import Erdos195.RillPair
+import Erdos195.ShoalPair
+import Erdos195.SwellPair
+import Erdos195.SurfShore
+import Erdos195.SailRays
+import Erdos195.BillowRays
+import Erdos195.ReefRays
+import Erdos195.AtollRays
+import Erdos195.JettyRays
+import Erdos195.SquallRays
+import Erdos195.GaleRays
+import Erdos195.CoveCover
+import Erdos195.CrestRays
+import Erdos195.KeelFull
+import Erdos195.MastPair
+import Erdos195.SparGrid
+import Erdos195.YardGrid
+import Erdos195.BowFleet
+import Erdos195.CraneFront
+import Erdos195.FoamFleet
+import Erdos195.KiteRose
+import Erdos195.WharfFleet
 import Erdos195.SwapExample
 import Erdos195.SwapSharp
 import Erdos195.SwitchSharp
@@ -59,6 +85,7 @@ import Erdos195.TunnelChord
 import Erdos195.TwinRays
 import Erdos195.Universal
 import Erdos195.WakeNat
+import Erdos195.Wave3
 
 /-!
 # Erdős Problem 195: verified partial results

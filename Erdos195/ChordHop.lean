@@ -37,7 +37,9 @@ private theorem hop_pos {n : ℕ} (hq : 1 ≤ Q) (hz : 1 < z) (ho : z%2 = 1) (hu
   refine ⟨2*min ((z-1)/4) ((Q-1)/2)+1,?_,?_,?_,?_,?_⟩ <;>
     rw [min_def] <;> split <;> first | omega | (simp only [abs_eq_max_neg]; omega)
 
-private theorem hop {n : ℕ} (hq : 1 ≤ Q) (hz : 1 < |z|) (ho : z%2 = 1) (hu : 2*|z| ≤ (n+1)*Q+2) :
+/-- An odd displacement fitting one fewer long hop. The one-child
+sweep also uses this choice at the endpoint in its selected parity. -/
+theorem hop {n : ℕ} (hq : 1 ≤ Q) (hz : 1 < |z|) (ho : z%2 = 1) (hu : 2*|z| ≤ (n+1)*Q+2) :
     ∃ m : ℤ, m%2 = 1 ∧ |m| ≤ Q ∧ |2*m| ≤ |z|+1 ∧ |z-2*m| ≤ |z| ∧
       2*|z-2*m| ≤ n*Q+2 := by
   obtain ⟨m,hm,hl,hr,ht,hb⟩ := hop_pos hq hz (by rw [abs_eq_max_neg]; omega) hu

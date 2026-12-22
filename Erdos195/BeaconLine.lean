@@ -7,7 +7,7 @@ open Chord
 
 variable {p : Ranking} {x y j b d r : ℤ} {K : ℕ}
 
-theorem Budget.far (h : Budget p K) (f : Phase p j) (hd : 0 < d) (ho : d%2 = 1) :
+theorem Compass.far (h : Compass p) (f : Phase p j) (hd : 0 < d) (ho : d%2 = 1) :
     ∃ B : ℤ, ∀ x, B ≤ x → Match p j d x := by
   obtain ⟨A,_,ha⟩ := h.inner 1 le_rfl
   obtain ⟨T,ht⟩ := f.eventual
@@ -26,7 +26,7 @@ theorem Budget.far (h : Budget p K) (f : Phase p j) (hd : 0 < d) (ho : d%2 = 1) 
       rw [abs_eq_max_neg,one_mul]; omega
   exact iff'
 
-theorem Budget.runs (h : Budget p K) (f : Phase p j) (hd : 0 < d) (ho : d%2 = 1)
+theorem Compass.runs (h : Compass p) (f : Phase p j) (hd : 0 < d) (ho : d%2 = 1)
     (r : ℤ) : Runs (fun i => Match p j d (d*i+r)) := by
   obtain ⟨k,g⟩ := h.rev.phase
   have ne : j ≠ k := fun he => h.opposed f (he.symm ▸ g)
@@ -52,7 +52,7 @@ theorem Budget.runs (h : Budget p K) (f : Phase p j) (hd : 0 < d) (ho : d%2 = 1)
 
 /-- At opposite ends of a line the phase is different. If the
 orientation tests hold there can be no backwards switch in between. -/
-theorem climbs_of (h : Budget p K) (f : Phase p j) (ho : d%2=1)
+theorem Compass.climbs_of (h : Compass p) (f : Phase p j) (ho : d%2=1)
     (up : ∀ b, p (b-d) < p b → p b < p (b+d) → b%2=j)
     (down : ∀ b, p (b+d) < p b → p b < p (b-d) → b%2=1-j) (r : ℤ) :
     Climbs (fun i => Match p j d (d*i+r)) := by
@@ -70,7 +70,7 @@ theorem climbs_of (h : Budget p K) (f : Phase p j) (ho : d%2=1)
   rw [sub_add_cancel]
   omega
 
-theorem Budget.single (h : Budget p K) :
+theorem Compass.single (h : Compass p) :
     ∃ B : ℤ, 1 ≤ B ∧ ∀ d : ℤ, B ≤ d → d%2=1 → ∀ r : ℤ, ∃! i, Turn (line p r d) 1 i := by
   obtain ⟨j,f⟩ := h.phase
   obtain ⟨k,g⟩ := h.rev.phase
@@ -81,12 +81,30 @@ theorem Budget.single (h : Budget p K) :
   have := g.bit
   refine ⟨max A B,by omega,fun d hd ho r => ?_⟩
   apply (h.runs f (by omega) ho r).single (cross_iff f.bit ho _ _)
-  apply climbs_of h f ho (fun b => ha b d (by omega) ho (.inl (by omega))) _ r
+  apply Compass.climbs_of h f ho (fun b => ha b d (by omega) ho (.inl (by omega))) _ r
   intro b h₁ h₂
   have hh := hb (-b) d (by omega) ho (.inl (by omega))
   unfold Beacon.rev at hh
   rw [neg_neg,show -(-b-d)=b+d by omega,show -(-b+d)=b-d by omega] at hh
   have := hh h₁ h₂
   omega
+
+theorem Budget.far (h : Budget p K) (f : Phase p j) (hd : 0 < d) (ho : d%2 = 1) :
+    ∃ B : ℤ, ∀ x, B ≤ x → Match p j d x :=
+  Compass.far h.compass f hd ho
+
+theorem Budget.runs (h : Budget p K) (f : Phase p j) (hd : 0 < d) (ho : d%2 = 1)
+    (r : ℤ) : Runs (fun i => Match p j d (d*i+r)) :=
+  Compass.runs h.compass f hd ho r
+
+theorem climbs_of (h : Budget p K) (f : Phase p j) (ho : d%2=1)
+    (up : ∀ b, p (b-d) < p b → p b < p (b+d) → b%2=j)
+    (down : ∀ b, p (b+d) < p b → p b < p (b-d) → b%2=1-j) (r : ℤ) :
+    Climbs (fun i => Match p j d (d*i+r)) :=
+  Compass.climbs_of h.compass f ho up down r
+
+theorem Budget.single (h : Budget p K) :
+    ∃ B : ℤ, 1 ≤ B ∧ ∀ d : ℤ, B ≤ d → d%2=1 → ∀ r : ℤ, ∃! i, Turn (line p r d) 1 i :=
+  Compass.single h.compass
 
 end Erdos195.Beacon

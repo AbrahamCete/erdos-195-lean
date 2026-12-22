@@ -1,0 +1,14 @@
+$ lake build
+✔ [4611/4618] Built Erdos195.RippleMerge (901ms)
+✔ [4612/4618] Built Erdos195.RippleLocal (1.5s)
+✔ [4613/4618] Built Erdos195.RippleWings (1.8s)
+✔ [4614/4618] Built Erdos195.RippleCross (1.5s)
+✔ [4615/4618] Built Erdos195.SpiralCross (1.5s)
+✔ [4616/4618] Built Erdos195.Wave3 (1.3s)
+✔ [4617/4618] Built Erdos195 (1.5s)
+Build completed successfully (4618 jobs).
+
+real	0m11.298s
+user	0m10.203s
+sys	0m2.800s
+Exit status: 0

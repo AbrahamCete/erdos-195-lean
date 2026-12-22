@@ -1,0 +1,107 @@
+$ cd ../../problems/erdos-195/wave3
+Python 3.12.15
+python-sat 1.9.dev27
+
+$ python3.12 -B spool.py
+92485 rows, 167 retained, 2 case splits, 180 named comparisons
+
+real	0m1.437s
+user	0m1.408s
+sys	0m0.027s
+Exit status: 0
+
+$ python3.12 -B bobbin.py
+radius 39 witness: 0 1 -2 -1 4 5 3 2 -9 -10 -6 -8 -4 -5 -7 -3 21 18 20 13 17 19 11 12 15 16 8 10 14 7 9 6 -26 38 -29 35 -25 39 -31 33 -27 37 -28 36 -17 -34 30 -35 29 -32 32 -33 31 -30 34 24 23 22 -19 -18 -22 -20 -12 -37 27 -36 28 -23 -38 26 -24 -15 -16 -11 -21 -13 -14 -39 25
+173187 rows, 397 retained, 7 case splits, 572 named comparisons
+
+real	0m8.644s
+user	0m8.583s
+sys	0m0.060s
+Exit status: 0
+
+$ python3.12 -B winch.py
+through 49: 2 5 10 20 11 4 23 8 3 17 7 34 22 14 28 9 6 44 19 13 38 45 47 35 39 41 29 26 16 21 15 12 43 40 31 30 32 27 33 24 18 46 48 49 42 37 36 25
+37647 rows, 312 retained, 17 splits, 1080 comparisons
+
+real	0m1.773s
+user	0m1.757s
+sys	0m0.016s
+Exit status: 0
+
+$ python3.12 -B reel.py
+0 4 radius 9 retained 12 splits 0 comparisons 11
+1 -7 same site
+2 4 radius 56 retained 123 splits 0 comparisons 122
+2 5 radius 29 retained 36 splits 0 comparisons 35
+3 -3 radius 31 retained 32 splits 0 comparisons 31
+3 8 radius 31 retained 36 splits 0 comparisons 35
+4 -2 radius 11 retained 10 splits 0 comparisons 9
+5 2 radius 12 retained 39 splits 0 comparisons 38
+6 4 radius 33 retained 141 splits 2 comparisons 142
+7 7 same site
+7 8 radius 44 retained 117 splits 1 comparisons 117
+8 -3 same site
+9 2 radius 26 retained 74 splits 0 comparisons 73
+10 -2 radius 25 retained 160 splits 4 comparisons 181
+11 -3 same site
+12 -2 radius 9 retained 10 splits 0 comparisons 9
+13 2 radius 58 retained 93 splits 1 comparisons 93
+14 -2 radius 58 retained 433 splits 11 comparisons 802
+15 2 radius 58 retained 299 splits 3 comparisons 346
+16 4 radius 55 retained 115 splits 0 comparisons 114
+17 -7 radius 53 retained 66 splits 0 comparisons 65
+18 4 radius 51 retained 131 splits 0 comparisons 130
+18 5 same site
+19 -3 same site
+19 8 radius 49 retained 208 splits 2 comparisons 240
+20 -2 radius 13 retained 16 splits 0 comparisons 15
+21 2 radius 21 retained 58 splits 1 comparisons 58
+22 4 radius 49 retained 151 splits 1 comparisons 174
+23 7 same site
+23 8 radius 52 retained 160 splits 3 comparisons 171
+24 -3 same site
+25 2 radius 26 retained 74 splits 0 comparisons 73
+26 -2 radius 25 retained 160 splits 4 comparisons 181
+27 -3 same site
+28 -2 radius 13 retained 16 splits 0 comparisons 15
+29 2 radius 21 retained 63 splits 0 comparisons 62
+30 -2 radius 52 retained 462 splits 4 comparisons 515
+31 2 radius 44 retained 383 splits 4 comparisons 449
+
+real	0m11.038s
+user	0m10.473s
+sys	0m0.564s
+Exit status: 0
+
+$ python3.12 -B sprocket.py
+Front: 4894 rows, 541 retained, 149 splits, 2460 named comparisons
+Back: 5472 rows, 62 retained, 7 splits, 76 named comparisons
+
+real	0m6.349s
+user	0m6.335s
+sys	0m0.008s
+Exit status: 0
+
+$ python3.12 -B torque.py
+Panel Gate: 19797 rows, 120 retained, 5 splits, 170 named comparisons
+Panel 0: 94037 rows, 143 retained, 3 splits, 173 named comparisons
+Panel 1: 94037 rows, 195 retained, 11 splits, 295 named comparisons
+Panel 2: 94037 rows, 615 retained, 37 splits, 1058 named comparisons
+Panel 3: 94043 rows, 678 retained, 38 splits, 1335 named comparisons
+Panel 4: 94043 rows, 82 retained, 3 splits, 96 named comparisons
+
+real	0m26.902s
+user	0m26.838s
+sys	0m0.060s
+Exit status: 0
+
+$ python3.12 -B dispatch.py --radius 1024
+seeded: radius=1024, emitted=4096, tested=698709, up=7839, down=14820, first=(15, (15, 12, 9, 6), (19, 25, 29, 31)), root_dual=2004, root_forced_faults=747
+delayed: radius=1024, emitted=4096, tested=698709, up=11251, down=15618, first=(13, (-2, 3, 8, 13), (2, 6, 26, 28)), root_dual=2545, root_forced_faults=358
+offset: radius=1024, emitted=8255, tested=698709, up=48963, down=36319, first=(3, (0, -1, -2, -3), (0, 2, 7, 22)), root_dual=6365, root_forced_faults=1721
+bursts: radius=1024, emitted=13763, tested=698709, up=47108, down=30722, first=(3, (0, 1, 2, 3), (0, 4, 19, 37)), root_dual=11598, root_forced_faults=1843
+
+real	0m40.999s
+user	0m40.953s
+sys	0m0.042s
+Exit status: 0

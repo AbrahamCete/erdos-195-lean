@@ -1,0 +1,6 @@
+$ lake env leanchecker --fresh Erdos195
+
+real	9m18.968s
+user	9m15.944s
+sys	0m3.033s
+Exit status: 0

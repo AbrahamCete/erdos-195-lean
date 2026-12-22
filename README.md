@@ -13,8 +13,9 @@ theorem three_or_four :
     (4 = sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k})
 ```
 
-in namespace `Erdos195`. See the [mathematical report](../../problems/erdos-195/RESULTS.md)
-for individual theorem names, proofs, quantifiers and the precise open case.
+in namespace `Erdos195`. See the [Wave 1 report](../../problems/erdos-195/RESULTS.md),
+[Wave 2 synthesis](../../problems/erdos-195/wave2/RESULTS.md) and
+[Wave 3 synthesis](../../problems/erdos-195/wave3/RESULTS.md) for precise statements and proofs.
 
 **What remains open: 3 versus 4.** `Erdos195.three_iff_no_cross` reduces
 answer 3 to the existence of two internally four-free ray rankings
@@ -22,6 +23,45 @@ without a crossing rectangle. Neither their existence nor a universal
 rectangle obstruction is proved. In particular `Erdos195.Switch.sharp`
 and `Erdos195.Switch.Ledge.sharp` give sharp frontiers for *additional*
 local priority rules, not for arbitrary permutations.
+
+## Wave 3: opposite demands and the missing rank inequalities
+
+[Results and proof map](../../problems/erdos-195/wave3/RESULTS.md) ·
+[Wave 3 imports](Erdos195/Wave3.lean) ·
+[Construction tests](../../problems/erdos-195/wave3/dispatch.md)
+
+**3 versus 4 remains open after Wave 3.** For opposite pushes
+$B(j)\to A(x)$ and $A(i)\to B(y)$, a crossing requires both
+$A(x)\le A(i)$ and $B(y)\le B(j)$. The new results couple the two
+directions but do not force both inequalities for arbitrary clean rays.
+
+| Lean entry points (in `Erdos195`) | What is proved |
+|---|---|
+| [Winch.mass](Erdos195/WinchMass.lean), [Winch.braid](Erdos195/WinchBraid.lean) | Independent cuts covering the first $100N$ sites per ray, $N\ge21$, yield at least $24N^2$ pairs of opposite direct pushes. An angular push can be continued alternately at growing steps, using the previous target rank. |
+| [Torque.stitch](Erdos195/TorqueTransfer.lean), [Torque.rectangle](Erdos195/TorqueRectangle.lean) | At sealed cuts, absence of a crossing forces opposed switches of equal exact 2-adic valuation on an extremal old triple. They can use different splits. A further switch must cross the original split. |
+| [Ripple.crossing](Erdos195/RippleCross.lean), [Spiral.crossing](Erdos195/SpiralCross.lean) | Too few failures of the two pivot tests force a crossing inside finite boxes. Spiral covers every odd diameter; Ripple gives a stronger bound under a doubling-orbit hypothesis. |
+| [Rivet.reschedule](Erdos195/RivetChains.lean), [Rivet.thin_reschedule](Erdos195/RivetGrid.lean) | Preserving the two internal tail orders of the island chains or thin remixes cannot eliminate all fours, regardless of interleaving. |
+| [Loom.no_cross_iff](Erdos195/LoomComplete.lean), [Reel.Seeded.obstruction](Erdos195/ReelSpine.lean) | An equivalent live-shuffle formulation, and an obstruction to signed binary first pairs with arbitrary directions shared by depth. The hypothesis on first pairs is essential to the stated scope. |
+
+## Wave 2: necessary conditions for general rankings
+
+[Results and proof map](../../problems/erdos-195/wave2/RESULTS.md) ·
+[Diagnostic searches](../../problems/erdos-195/wave2/probes.md) ·
+[Wave 1 baseline](../../problems/erdos-195/RESULTS.md)
+
+**3 versus 4 remains open after Wave 2.** These theorems use neither of
+the switched-priority hypotheses. In particular, `Wharf.board` and
+`Foam.valleys` already apply to injective `NoCross` rays without internal
+four-avoidance. A forced inversion or one direction of a mixed demand
+does not by itself give a forbidden rectangle.
+
+| Lean entry points (in `Erdos195`) | What is proved |
+|---|---|
+| [Wharf.inversions](Erdos195/WharfOrderType.lean), [Wharf.fleet](Erdos195/WharfFleet.lean) | Every prefix of size $N$ forces at least $10\lfloor N/80\rfloor^2$ distinct inversions between unvisited sites, each with two visited anchors. Separately, $\lfloor N/116\rfloor$ disjoint six-site witnesses have distinct steps. |
+| [Foam.valleys](Erdos195/FoamBunch.lean), [Foam.square](Erdos195/FoamFleet.lean) | Synchronized mixed demands with a divergent reciprocal sum of common landing sites; long runs on an index-36 progression of anchors. |
+| [Yard.ray](Erdos195/YardRay.lean), [Kite.rose](Erdos195/KiteRose.lean) | Reversals just above tripling on each ray; shrinking apertures on a common side for all meshes at a vertex. |
+| [Jetty](Erdos195/JettyRays.lean), [Squall](Erdos195/SquallRays.lean) | Inward and outward triples at exponents strictly below $1/2$, with different guarantees on the odd factor, columns and deletions. |
+| [Gale](Erdos195/GaleRays.lean), [Crest](Erdos195/CrestRays.lean) | Many monotone triples straddling every sufficiently late time cut, including disjoint triples of distinct steps. |
 
 ## Setup
 
@@ -63,6 +103,68 @@ fi
 
 ## Verification record
 
+### Wave 3 — current library
+
+The [inventory](verification/wave3/inventory.txt) records 129 additions:
+128 components and [Wave3.lean](Erdos195/Wave3.lean). All 1,154 prior
+component files match `50b37df` byte for byte. The original aggregate
+has one added import, `import Erdos195.Wave3`. All 1,284 library modules
+are reachable from [Erdos195.lean](Erdos195.lean).
+
+The [toolchain and dependency pins](verification/wave3/toolchain.txt)
+are unchanged. Verification used the existing Mathlib cache and
+`LEAN_NUM_THREADS=3`. The archive records combined output, elapsed time
+and exit status.
+
+| Command | Result | Transcript |
+|---|---|---|
+| `lake build` | Exit 0, 4,618 jobs | [build](verification/wave3/build.txt) |
+| `lake env lean CheckAxioms.lean` | Exit 0, 145,724 declarations in 1,284 modules | [axioms](verification/wave3/axioms.txt) |
+| `lake env leanchecker --fresh Erdos195` | Exit 0, silent in 12m23.446s | [replay](verification/wave3/leanchecker.txt) |
+
+[CheckAxioms.lean](CheckAxioms.lean) retains the 1,123 prior headlines
+and adds 130. The whole-library check found exactly
+`[propext, Classical.choice, Quot.sound]`. All three commands completed
+without warnings or errors. The source scan found no
+`sorry`, `admit` or `native_decide` tokens. The six optional certificate
+generators reproduced the checked-in proofs. All four finite-predecessor
+policies failed the [radius-1,024 audit](verification/wave3/diagnostics.txt);
+none gives a four-free enumeration.
+
+### Wave 2 — historical record at `50b37df`
+
+The [inventory](verification/wave2/inventory.txt) checks that the original
+615 module paths at `b501fb4` are present and all **540 new modules** are
+reachable from [Erdos195.lean](Erdos195.lean). The baseline is extended, not
+byte-identical: ten existing component files expose or generalize shared
+lemmas. All 319 prior headline checks are retained.
+
+The [pinned toolchain](verification/wave2/toolchain.txt) and Mathlib
+dependency are unchanged. This run used the existing package and Mathlib
+caches with `LEAN_NUM_THREADS=5`. The logs include the invocation, combined
+output, elapsed time and exit status.
+
+| Command | Result | Transcript |
+|---|---|---|
+| `lake build` | Exit 0, 3,542 jobs | [build](verification/wave2/build.txt) |
+| `lake env lean CheckAxioms.lean` | Exit 0, 142,928 declarations from 1,155 modules | [axioms](verification/wave2/axioms.txt) |
+| `lake env leanchecker --fresh Erdos195` | Exit 0, silent in 9m18.968s | [replay](verification/wave2/leanchecker.txt) |
+
+[CheckAxioms.lean](CheckAxioms.lean) prints 1,123 distinct headlines
+(804 new) and independently checks **every** local declaration in the
+import closure. The union is exactly `[propext, Classical.choice, Quot.sound]`.
+Of the headlines, 1,063 use all three, 49 use `[propext, Quot.sound]`,
+nine use only `[propext]` and two use none. The source scan found no
+`sorry`, `admit` or `native_decide` tokens. None of the three verification
+commands emitted warnings or errors. The diagnostic searches are not proof
+dependencies.
+
+### Wave 1 — historical record at `b501fb4`
+
+The following counts, times and expanded output describe the original
+[Wave 1 archive](https://doi.org/10.5281/zenodo.25447486), not a second
+description of the current build.
+
 A fresh local build was run with the previous package-local build
 directory moved aside; all three commands exited 0. The axiom audit covered
 **132,558 declarations from 615 modules**; their axiom union was
@@ -76,10 +178,10 @@ The last two lines were:
 Build completed successfully (3002 jobs).
 ```
 
-[CheckAxioms.lean](CheckAxioms.lean) prints the dependencies of 319
-headline results. It then uses `Lean.collectAxioms` on **every**
+At that revision [CheckAxioms.lean](CheckAxioms.lean) printed the dependencies
+of 319 headline results. It then used `Lean.collectAxioms` on **every**
 declaration of every imported `Erdos195` module, not just public names or
-a selected namespace. It rejects missing declarations and dependencies
+a selected namespace. It rejected missing declarations and dependencies
 outside the three standard axioms. The [full output](verification/axioms.txt)
 records each of those results and the final module-wide count. Of the
 319 headline results, 305 use the full whitelist, 13 use only
@@ -425,6 +527,9 @@ checker did not print a success banner. Recorded UTC start/end times:
 
 ## Reading guide
 
+The table below covers Wave 1. See the [Wave 2 proof map](../../problems/erdos-195/wave2/RESULTS.md#proof-map)
+for the subsequent arguments.
+
 | Starting module | What to look for |
 |---|---|
 | [Multiplier](Erdos195/Multiplier.lean), [MultiplierFrame](Erdos195/MultiplierFrame.lean), [MultiplierReplay](Erdos195/MultiplierReplay.lean) | Six forced comparison changes as alternatives; one fixed inversion pattern recurs in every multiplicative cone. |
@@ -479,6 +584,6 @@ not needed to build or check the Lean package:
 lake env python3 -B ../../problems/erdos-195/reproduce.py
 ```
 
-All **84 commands** passed: 65 audits, 16 certificate reconstructions
+In the archived Wave 1 run, **84 commands** passed: 65 audits, 16 certificate reconstructions
 and three seed searches. See the [complete diagnostic output](../../problems/erdos-195/diagnostics.txt).
 The kernel verification above is independent of these diagnostics.

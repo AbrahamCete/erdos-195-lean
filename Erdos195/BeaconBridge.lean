@@ -57,18 +57,25 @@ private theorem bridge (hp : Function.Injective p) (hc : 0 < C) (k : ℕ)
       rw [pow_succ']
       exact .inr (mt hu'.mp e)
 
-/-- At any fixed distance ratio, it suffices that the fast endpoint be
-fast within its own child, or the slow endpoint slow in its own child. -/
-theorem Budget.long (h : Budget p K) (D : ℤ) (hd : 1 ≤ D) :
-    ∃ B : ℤ, 1 ≤ B ∧ ∀ x y, B ≤ x → B ≤ y → |y-x| ≤ D*min x y →
-      (y-x)%2=1 → Link p x y := by
+/-- A common relative margin, not a common threshold, for every
+finite collection of dyadic meshes. -/
+def Cadence (p : Ranking) : Prop := ∃ C : ℤ, 0 < C ∧
+  ∀ k : ℕ, ∃ T : ℤ, ∀ i : ℕ, i ≤ k → Tone p (2^i) T C
+
+theorem Budget.rhythm (h : Budget p K) : Cadence p := by
   let b := 64*(4*(K:ℤ)+1)
-  let C := b*b
-  have hc : 0 < C := by unfold C b; positivity
+  exact ⟨b*b,by unfold b; positivity,h.cadence (b := b) le_rfl⟩
+
+/-- A favourable digit at any fixed finer scale suffices to start the relay. -/
+theorem Cadence.span (h : Cadence p) (hp : Function.Injective p)
+    (j : ℕ) (hj : 0 < j) (D : ℤ) (hd : 1 ≤ D) :
+    ∃ B : ℤ, 1 ≤ B ∧ ∀ x y, B ≤ x → B ≤ y → |y-x| ≤ D*min x y →
+      (y-x)%2=1 → Fast p 1 x → (Fast p (2^j) x ∨ ¬Fast p (2^j) y) → p x < p y := by
+  obtain ⟨C,hc,roll⟩ := h
   let n := (8*C*D).toNat
   have en : (n:ℤ) = 8*C*D := Int.toNat_of_nonneg (by positivity)
-  obtain ⟨T,ht⟩ := h.cadence (b := b) le_rfl (n+1)
-  let R := 5*(2:ℤ)^(n+1)
+  obtain ⟨T,ht⟩ := roll (n+j)
+  let R := 5*(2:ℤ)^(n+j)
   have hr : 1 ≤ R := by
     have : 0 < R := by unfold R; positivity
     omega
@@ -93,7 +100,19 @@ theorem Budget.long (h : Budget p K) (D : ℤ) (hd : 1 ≤ D) :
     linarith
   have a : 2*T ≤ m := (le_max_left _ _).trans hm
   have charge : T+2*C*H ≤ m := by linarith
-  exact bridge h.inj hc (n+1) hh ht n 1 (by decide) (by omega)
+  exact bridge hp hc (n+j) hh ht n j hj (by omega)
     (charge.trans (min_le_left x y)) (charge.trans (min_le_right x y)) ho gap hf he
+
+theorem Cadence.long (h : Cadence p) (hp : Function.Injective p) (D : ℤ) (hd : 1 ≤ D) :
+    ∃ B : ℤ, 1 ≤ B ∧ ∀ x y, B ≤ x → B ≤ y → |y-x| ≤ D*min x y →
+      (y-x)%2=1 → Link p x y := by
+  simpa only [pow_one, Link] using h.span hp 1 (by decide) D hd
+
+/-- At any fixed distance ratio, it suffices that the fast endpoint be
+fast within its own child, or the slow endpoint slow in its own child. -/
+theorem Budget.long (h : Budget p K) (D : ℤ) (hd : 1 ≤ D) :
+    ∃ B : ℤ, 1 ≤ B ∧ ∀ x y, B ≤ x → B ≤ y → |y-x| ≤ D*min x y →
+      (y-x)%2=1 → Link p x y := by
+  exact h.rhythm.long h.inj D hd
 
 end Erdos195.Beacon

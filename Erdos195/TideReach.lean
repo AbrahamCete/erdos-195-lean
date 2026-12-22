@@ -7,7 +7,9 @@ open Chord Beacon
 
 variable {p : Ranking} {G b v : ℤ} {w : Board} {n : ℕ}
 
-private theorem clear (E : Finset ℤ) (a D : ℤ) (hd : 0 < D) :
+/-- Among one more disjoint blocks than there are exceptions,
+at least one block is clear. -/
+theorem clear (E : Finset ℤ) (a D : ℤ) (hd : 0 < D) :
     ∃ l : ℤ, a ≤ l ∧ l ≤ a+E.card*D ∧ ∀ x, l ≤ x → x < l+D → x ∉ E := by
   by_contra! hbad
   let f : ℤ → ℤ := fun t => a+t*D
@@ -55,7 +57,9 @@ private theorem scout (hp : Function.Injective w.p) (h4 : w.Sealed)
   apply ho t (by unfold c at ht; linarith) (by unfold c at ht'; linarith)
   exact (Board.mem _ _ _).mpr ⟨⟨by omega,by omega⟩,hw⟩
 
-private theorem fence {x y L U : ℤ} (hp : Function.Injective p) (h4 : Guard p L U 2) (hg : 1 ≤ G)
+/-- Edge comparisons on the two ends of a flat interval suffice
+to fill every odd chord up to the prescribed reach. -/
+theorem fence {x y L U : ℤ} (hp : Function.Injective p) (h4 : Guard p L U 2) (hg : 1 ≤ G)
     (f : Flat p L U 2) (l : Across p (L-4*G) (L+4*G) 1 G)
     (r : Across p (U-4*G) (U+4*G) 1 G)
     (hx : Band L U x) (hy : Band L U y) (ho : (y-x)%2=1)

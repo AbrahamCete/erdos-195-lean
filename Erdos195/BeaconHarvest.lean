@@ -74,25 +74,6 @@ theorem Budget.wrong (h : Budget p K) (f : Phase p j) (lt : a < b)
       rw [show 2*a-b+(b-a)=a by omega,show a+(b-a)=b by omega]
       omega
 
-theorem Budget.sub (h : Budget p K) (k : ℕ) (r : ℤ) : Budget (zoom p k r) K := by
-  induction k generalizing r with
-  | zero =>
-    have e : zoom p 0 r = (fun x => p (x+r)) := by funext x; simp [zoom]
-    refine ⟨zoom_inj h.inj _ _,?_,?_⟩
-    · rw [e]
-      intro x y he
-      have hh := h.free (x+r) (y+r) he
-      rw [show 2*(y+r)-(x+r)=2*y-x+r by omega,
-        show 3*(y+r)-2*(x+r)=3*y-2*x+r by omega] at hh
-      exact hh
-    · intro n i
-      rw [show zoom (zoom p 0 r) n i=zoom p n (i+r) by funext x; simp [zoom,add_assoc]]
-      exact h.few _ _
-  | succ k ih =>
-    rw [show zoom p (k+1) r=child (zoom p k r) 0 by
-      funext a; unfold zoom child; congr 1; ring]
-    exact (ih r).down 0
-
 def Outlier (p : Ranking) (V R : ℤ) := ∃ x d : ℤ, 0 < d ∧ Flanked (line p x d) ∧
     ((p x < p (x+d) ∧ Far V R x (x+d)) ∨
      (p (x+2*d) < p (x+d) ∧ Far V R (x+d) (x+2*d)))

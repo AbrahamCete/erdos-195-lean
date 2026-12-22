@@ -1,0 +1,17 @@
+Base: 50b37df46519ab6ec1ab60a3f18e41de2a4d7ee8
+All 1,155 previous library module paths retained.
+All 1,154 component sources under Erdos195/ byte-identical to base.
+Aggregate Erdos195.lean: one added line, import Erdos195.Wave3; no removals.
+New modules: 129 (128 components and the Wave3 entry point).
+Component counts by family: Bobbin 3, Capstan 12, Comb 7, Ferry 4, Loom 4, Reel 8, Ripple 18, Rivet 8, Shuttle 2, Spiral 11, Spool 4, Sprocket 7, Torque 18, Trawl 8, Winch 14
+Modules reached transitively from Erdos195.lean: 1284
+Unreachable local library modules: 0
+All Wave 3 modules reached from Erdos195.Wave3: yes
+CheckAxioms.lean imports Erdos195 and Erdos195.Wave3 and audits every local declaration.
+Distinct #print axioms commands: 1253 (original 1123 in order; added 130)
+Checked 145724 declarations from 1284 modules; union: [propext, Classical.choice, Quot.sound]
+Source scan (library and CheckAxioms.lean): no sorry, sorryAx, admit, native_decide, axiom or unsafe tokens.
+lean-toolchain, lake-manifest.json and lakefile.toml are byte-identical to base.
+SHA-256 of sorted concatenation of package-relative UTF-8 path, NUL, raw file SHA-256
+for all library sources, CheckAxioms.lean and the three pin/configuration files:
+2a49ee032e233cc03f39fcc42e0725d83639c1d04b1880e222f0527a58297a80
